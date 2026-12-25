@@ -20,7 +20,7 @@ jobs:
 
       - name: Clone OpenWrt 23.05.6
         run: |
-          git clone https://github.com -b v23.05.6 --depth 1 openwrt
+          git clone https://github.com/openwrt/openwrt.git -b v23.05.6 --depth 1 openwrt
           cd openwrt
           ./scripts/feeds update -a
           ./scripts/feeds install -a
