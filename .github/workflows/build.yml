@@ -25,7 +25,7 @@ jobs:
           ./scripts/feeds update -a
           ./scripts/feeds install -a
 
-      - name: Patch DTS and Image Makefile for 16MB Flash
+      - name: Patch DTS and Image Makefile for 16MB Flash & Old U-Boot
         run: |
           cd openwrt
           sed -i 's/0x3d0000/0xfd0000/g' target/linux/ath79/dts/ar9132_tplink*.dts*
@@ -34,8 +34,8 @@ jobs:
           sed -i '/define Device\/tplink_tl-wa901nd-v2/,/endef/ {
             s/Device\/tplink-4m/Device\/tplink-16m/g
           }' target/linux/ath79/image/tiny-tp-link.mk
-          grep -A 15 "define Device/tplink_tl-wa901nd-v2" target/linux/ath79/image/tiny-tp-link.mk
-          
+          grep -A 12 "define Device/tplink_tl-wa901nd-v2" target/linux/ath79/image/tiny-tp-link.mk
+
       - name: Configure OpenWrt
         run: |
           cd openwrt
@@ -43,6 +43,7 @@ jobs:
           CONFIG_TARGET_ath79=y
           CONFIG_TARGET_ath79_tiny=y
           CONFIG_TARGET_ath79_tiny_DEVICE_tplink_tl-wa901nd-v2=y
+          CONFIG_TARGET_ROOTFS_INITRAMFS=y
           CONFIG_PACKAGE_luci=y
           CONFIG_PACKAGE_luci-ssl=y
           CONFIG_PACKAGE_wpad-basic-mbedtls=y
@@ -61,3 +62,4 @@ jobs:
         with:
           name: openwrt-wa901nd-v2-16mb
           path: openwrt/bin/targets/ath79/tiny/*tl-wa901nd-v2*
+
