@@ -25,15 +25,12 @@ jobs:
           ./scripts/feeds update -a
           ./scripts/feeds install -a
 
-      - name: Patch DTS and Image Makefile for 16MB Flash & Old U-Boot
+      - name: Patch DTS and Image Makefile for 16MB Flash & Old U-Boot (GZIP loader)
         run: |
           cd openwrt
           sed -i 's/0x3d0000/0xfd0000/g' target/linux/ath79/dts/ar9132_tplink*.dts*
           sed -i 's/0x3f0000/0xff0000/g' target/linux/ath79/dts/ar9132_tplink*.dts*
           sed -i 's/IMAGE_SIZE := 3904k/IMAGE_SIZE := 16192k/g' target/linux/ath79/image/tiny-tp-link.mk
-          sed -i '/define Device\/tplink_tl-wa901nd-v2/,/endef/ {
-            s/Device\/tplink-4m/Device\/tplink-16m/g
-          }' target/linux/ath79/image/tiny-tp-link.mk
           grep -A 12 "define Device/tplink_tl-wa901nd-v2" target/linux/ath79/image/tiny-tp-link.mk
 
       - name: Configure OpenWrt
