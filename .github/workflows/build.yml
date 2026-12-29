@@ -36,7 +36,7 @@ jobs:
           }' target/linux/ath79/image/tiny-tp-link.mk
           grep -A 12 "define Device/tplink_tl-wa901nd-v2" target/linux/ath79/image/tiny-tp-link.mk
 
-      - name: Configure OpenWrt
+      - name: Configure OpenWrt (Lightweight Initramfs for U-Boot 1.1.4)
         run: |
           cd openwrt
           cat << 'EOF' > .config
@@ -44,9 +44,6 @@ jobs:
           CONFIG_TARGET_ath79_tiny=y
           CONFIG_TARGET_ath79_tiny_DEVICE_tplink_tl-wa901nd-v2=y
           CONFIG_TARGET_ROOTFS_INITRAMFS=y
-          CONFIG_PACKAGE_luci=y
-          CONFIG_PACKAGE_luci-ssl=y
-          CONFIG_PACKAGE_wpad-basic-mbedtls=y
           CONFIG_PACKAGE_kmod-ath9k=y
           EOF
           make defconfig
