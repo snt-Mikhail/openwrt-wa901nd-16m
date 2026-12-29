@@ -31,8 +31,10 @@ jobs:
           sed -i 's/0x3d0000/0xfd0000/g' target/linux/ath79/dts/ar9132_tplink*.dts*
           sed -i 's/0x3f0000/0xff0000/g' target/linux/ath79/dts/ar9132_tplink*.dts*
           sed -i 's/3904k/16192k/g' target/linux/ath79/image/tiny-tp-link.mk target/linux/ath79/image/common-tp-link.mk
-          sed -i 's/KERNEL_INITRAMFS :=.*/KERNEL_INITRAMFS := kernel-bin | append-dtb | lzma | loader-kernel | uImage gzip/g' target/linux/ath79/image/Makefile
-          grep -n "KERNEL_INITRAMFS" target/linux/ath79/image/Makefile
+          sed -i '/define Device\/tplink_tl-wa901nd-v2/,/endef/ {
+            /endef/i \  KERNEL_INITRAMFS := kernel-bin | append-dtb | gzip | uImage gzip
+          }' target/linux/ath79/image/tiny-tp-link.mk
+          grep -A 12 "define Device/tplink_tl-wa901nd-v2" target/linux/ath79/image/tiny-tp-link.mk
 
       - name: Configure OpenWrt
         run: |
@@ -42,7 +44,6 @@ jobs:
           CONFIG_TARGET_ath79_tiny=y
           CONFIG_TARGET_ath79_tiny_DEVICE_tplink_tl-wa901nd-v2=y
           CONFIG_TARGET_ROOTFS_INITRAMFS=y
-          CONFIG_TARGET_ROOTFS_SQUASHFS=y
           CONFIG_PACKAGE_luci=y
           CONFIG_PACKAGE_luci-ssl=y
           CONFIG_PACKAGE_wpad-basic-mbedtls=y
