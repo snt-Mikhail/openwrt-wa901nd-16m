@@ -30,10 +30,10 @@ jobs:
           cd openwrt
           sed -i 's/0x3d0000/0xfd0000/g' target/linux/ath79/dts/ar9132_tplink*.dts*
           sed -i 's/0x3f0000/0xff0000/g' target/linux/ath79/dts/ar9132_tplink*.dts*
-          sed -i '/define Device\/tplink_tl-wa901nd-v2/,/endef/ {
-            /endef/i \  IMAGE_SIZE := 16192k\n  KERNEL_INITRAMFS := kernel-bin | append-dtb | lzma | loader-kernel | uImage none
-          }' target/linux/ath79/image/tiny-tp-link.mk
-          grep -A 15 "define Device/tplink_tl-wa901nd-v2" target/linux/ath79/image/tiny-tp-link.mk
+          sed -i 's/3904k/16192k/g' target/linux/ath79/image/tiny-tp-link.mk target/linux/ath79/image/common-tp-link.mk
+          sed -i 's/KERNEL_INITRAMFS :=.*/KERNEL_INITRAMFS := kernel-bin | append-dtb | gzip | uImage gzip/g' target/linux/ath79/image/tiny-tp-link.mk target/linux/ath79/image/common-tp-link.mk
+          grep -rn "KERNEL_INITRAMFS" target/linux/ath79/image/
+          grep -rn "16192k" target/linux/ath79/image/
 
       - name: Configure OpenWrt
         run: |
